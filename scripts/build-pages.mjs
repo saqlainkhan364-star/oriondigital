@@ -62,6 +62,14 @@ function layout({
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${esc(robots)}">
   <meta name="google-site-verification" content="SXlWFpTgsWYyiMwQF1o4yowxIzICVfzBjNR3PacFa1w">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1SB0ET3B0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-R1SB0ET3B0');
+  </script>
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="apple-touch-icon" href="${prefix}assets/images/logo/orion-logo.jpg">

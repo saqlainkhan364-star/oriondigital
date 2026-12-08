@@ -11,6 +11,7 @@
     currency: "USD",
     currencySymbol: "$",
     websiteUrl: "https://saqlainkhan364-star.github.io/orion-digital/",
+    googleAnalyticsId: "G-R1SB0ET3B0",
     logoPath: "assets/images/logo/orion-logo.jpg",
     logoAlt: "ORION.DIGITAL Original OD Monogram Logo",
     contact: {
