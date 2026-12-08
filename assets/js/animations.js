@@ -91,7 +91,8 @@
     );
 
     document.addEventListener("pointerover", function (e) {
-      var target = e.target.closest("a, button, [data-cursor]");
+      var inNav = e.target.closest(".site-header, .mobile-drawer");
+      var target = !inNav ? e.target.closest("[data-cursor]") : null;
       if (target) {
         cursor.classList.add("is-hover");
         if (labelEl) labelEl.textContent = target.getAttribute("data-cursor") || "";
