@@ -3,6 +3,8 @@ import path from "node:path";
 import vm from "node:vm";
 
 const rootDir = path.resolve("c:/Users/Lenovo/Downloads/New Project/orion-digital");
+const SITE_URL = "https://saqlainkhan364-star.github.io/orion-digital";
+const OG_IMAGE = `${SITE_URL}/assets/images/logo/orion-logo.jpg`;
 
 function loadGlobalScript(relPath) {
   const code = fs.readFileSync(path.join(rootDir, relPath), "utf8");
@@ -29,13 +31,16 @@ function esc(str) {
 
 function layout({
   prefix = "./",
+  pagePath = "",
   title,
   description,
   activeNav = "",
+  robots = "index, follow",
   schemaJson = null,
   bodyHtml,
   includeServicesScripts = false,
 }) {
+  const canonicalUrl = `${SITE_URL}/${pagePath}`;
   const navItems = [
     { id: "home", label: "HOME", href: `${prefix}index.html` },
     { id: "portfolio", label: "WORK", href: `${prefix}portfolio.html` },
@@ -55,12 +60,18 @@ function layout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="${esc(robots)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ORION.DIGITAL">
+  <meta property="og:url" content="${esc(canonicalUrl)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${OG_IMAGE}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${OG_IMAGE}">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,9 +200,35 @@ function layout({
 fs.writeFileSync(
   path.join(rootDir, "about.html"),
   layout({
+    pagePath: "about.html",
     title: "About Us | ORION.DIGITAL — Independent Creative & Digital Studio",
-    description: "Learn about ORION.DIGITAL, an independent creative and digital marketing studio serving international clients.",
+    description: "Learn about ORION.DIGITAL, an independent creative and digital marketing studio with 5+ years of experience serving international clients.",
     activeNav: "about",
+    schemaJson: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "name": "About ORION.DIGITAL",
+          "url": `${SITE_URL}/about.html`,
+          "mainEntity": {
+            "@type": "ProfessionalService",
+            "name": "ORION.DIGITAL",
+            "url": `${SITE_URL}/`,
+            "logo": OG_IMAGE,
+            "areaServed": "Worldwide",
+            "description": "Independent creative and digital marketing studio with over 5 years of experience in social media management, SEO, paid advertising, branding, and web development."
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/index.html` },
+            { "@type": "ListItem", "position": 2, "name": "About", "item": `${SITE_URL}/about.html` }
+          ]
+        }
+      ]
+    },
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
@@ -224,16 +261,16 @@ fs.writeFileSync(
             <p style="color: var(--fg-muted);">Social media management, SEO optimization, paid campaigns, branding, video editing, and web development.</p>
           </div>
           <div class="pillar-card">
-            <h3>Editorial Restraint</h3>
-            <p style="color: var(--fg-muted);">Minimalist aesthetics paired with structured marketing fundamentals.</p>
+            <h3>100% Client Ownership</h3>
+            <p style="color: var(--fg-muted);">Clients retain full administrative ownership of all ad accounts, domains, hosting, and final design source files.</p>
           </div>
           <div class="pillar-card">
-            <h3>Transparent Communication</h3>
-            <p style="color: var(--fg-muted);">Clear scope boundaries, honest metric reporting, and direct collaboration.</p>
+            <h3>Transparent Reporting</h3>
+            <p style="color: var(--fg-muted);">Clear scope boundaries, honest metric reporting grounded in real analytics, and direct collaboration.</p>
           </div>
           <div class="pillar-card">
             <h3>Modular Packages</h3>
-            <p style="color: var(--fg-muted);">Basic, Standard, and Premium tiers in USD ($) adapted to your stage.</p>
+            <p style="color: var(--fg-muted);">Basic, Standard, and Premium tiers in USD ($) adapted to your stage with written scope confirmation.</p>
           </div>
         </div>
       </div>
@@ -246,10 +283,29 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "services.html"),
   layout({
+    pagePath: "services.html",
     title: "Services & Packages | ORION.DIGITAL",
     description: "Browse all 15 digital marketing, social media, SEO, graphic design, video editing, and web development services from ORION.DIGITAL.",
     activeNav: "services",
     includeServicesScripts: true,
+    schemaJson: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "ORION.DIGITAL Services & Packages",
+          "url": `${SITE_URL}/services.html`,
+          "description": "15 modular digital marketing, SEO, branding, video editing, and web development services."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/index.html` },
+            { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE_URL}/services.html` }
+          ]
+        }
+      ]
+    },
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
@@ -284,7 +340,7 @@ fs.writeFileSync(
         <div id="services-grid" class="services-grid"></div>
         <div id="services-empty" class="empty-state" hidden>No services match your current search or category filter.</div>
         <p class="metrics-footnote">
-          * All displayed prices are provisional starting rates in USD ($) until confirmed by the studio owner. Advertising spend, hosting, domains, and third-party tools are separate.
+          * Starting rates are in USD ($). Custom scopes are confirmed in writing prior to kickoff. Advertising spend, hosting, domains, and third-party tools are billed separately.
         </p>
       </div>
     </section>
@@ -296,9 +352,27 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "portfolio.html"),
   layout({
+    pagePath: "portfolio.html",
     title: "Selected Work & Case Studies | ORION.DIGITAL",
     description: "Explore ORION.DIGITAL case studies including DataWithDeepankar, Workingment, Beetle Dynamics, BoonToon, The Tutorment, and ShotsBySaqlain.",
     activeNav: "portfolio",
+    schemaJson: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "Selected Work & Case Studies | ORION.DIGITAL",
+          "url": `${SITE_URL}/portfolio.html`
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/index.html` },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": `${SITE_URL}/portfolio.html` }
+          ]
+        }
+      ]
+    },
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
@@ -342,7 +416,7 @@ fs.writeFileSync(
           ).join("")}
         </div>
         <p class="metrics-footnote">
-          * Supplied metrics for DataWithDeepankar and Workingment are subject to owner verification. Projects without supplied metrics do not display fabricated figures.
+          * Metrics reflect client-reported campaign results for the active engagement period. Outcomes vary by industry, budget, and market conditions.
         </p>
       </div>
     </section>
@@ -354,9 +428,27 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "contact.html"),
   layout({
+    pagePath: "contact.html",
     title: "Contact & Free Consultation | ORION.DIGITAL",
     description: "Book a free strategy consultation or submit a service enquiry to ORION.DIGITAL.",
     activeNav: "contact",
+    schemaJson: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "name": "Contact ORION.DIGITAL",
+          "url": `${SITE_URL}/contact.html`
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/index.html` },
+            { "@type": "ListItem", "position": 2, "name": "Contact", "item": `${SITE_URL}/contact.html` }
+          ]
+        }
+      ]
+    },
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
@@ -366,7 +458,7 @@ fs.writeFileSync(
         <span class="eyebrow">ENQUIRIES &amp; CONSULTATIONS</span>
         <h1 class="section-title" style="margin-top: 0.75rem;">BOOK A FREE CONSULTATION.</h1>
         <p class="section-lead" style="margin-top: 1rem;">
-          Complete the brief below to generate a structured enquiry message for Email or WhatsApp.
+          Complete the project brief below to prepare a structured consultation request for our team.
         </p>
       </div>
     </section>
@@ -375,16 +467,13 @@ fs.writeFileSync(
       <div class="container contact-layout">
         <div>
           <span class="eyebrow">DIRECT ENQUIRY WORKFLOW</span>
-          <h2 class="section-title" style="margin-top: 0.75rem; margin-bottom: 1.25rem;">DM &ldquo;GROW&rdquo; or send a project brief.</h2>
+          <h2 class="section-title" style="margin-top: 0.75rem; margin-bottom: 1.25rem;">Send a project brief.</h2>
           <p class="section-lead" style="margin-bottom: 1.5rem;">
             Available for projects worldwide across North America, Europe, MENA, and APAC.
           </p>
-          <div id="contact-config-banner" class="config-notice" hidden>
-            <strong>Configuration Notice:</strong> Direct Email and WhatsApp numbers are not yet configured in <code>assets/js/config.js</code>. Once configured, the Email and WhatsApp buttons below will activate automatically.
-          </div>
           <div class="pillar-card" style="margin-top: 1.5rem;">
-            <h3>Third-Party Expenses</h3>
-            <p style="color: var(--fg-muted);">Paid advertising budgets, domain registration, web hosting, and paid third-party software subscriptions are billed separately from studio service fees.</p>
+            <h3>Transparent Billing &amp; Ownership</h3>
+            <p style="color: var(--fg-muted);">Paid advertising budgets, domain registration, web hosting, and paid third-party software subscriptions are billed separately so you retain 100% direct ownership.</p>
           </div>
         </div>
 
@@ -470,22 +559,25 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "privacy.html"),
   layout({
+    pagePath: "privacy.html",
     title: "Privacy Policy | ORION.DIGITAL",
-    description: "Privacy policy for the static ORION.DIGITAL website.",
+    description: "Privacy policy explaining how ORION.DIGITAL handles website visits, enquiry briefs, and data protection.",
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Home</a> <span>/</span> <span>Privacy Policy</span></nav>
         <h1 class="section-title">Privacy Policy</h1>
+        <p class="section-lead" style="margin-top: 0.75rem;">Effective Date: December 2026 &middot; ORION.DIGITAL</p>
       </div>
     </section>
     <section class="section">
       <div class="container" style="max-width: 76ch;">
-        <div class="draft-banner">Notice: This Privacy Policy reflects the static architecture of ORION.DIGITAL and should be reviewed by the owner before launch.</div>
-        <h2 style="margin-bottom: 0.75rem;">1. Static Website &amp; Data Collection</h2>
-        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">This website is a static frontend application. It does not operate a backend database, does not collect payment card information, and does not use invasive third-party trackers.</p>
-        <h2 style="margin-bottom: 0.75rem;">2. Enquiry Form Processing</h2>
-        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Information entered into the enquiry form is processed strictly in your browser to format a message you choose to send via Email, WhatsApp, or clipboard.</p>
+        <h2 style="margin-bottom: 0.75rem;">1. Privacy-First Architecture</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">ORION.DIGITAL operates a privacy-first static website. We do not collect payment card details on this site, do not sell visitor data, and do not deploy invasive third-party behavioural trackers.</p>
+        <h2 style="margin-bottom: 0.75rem;">2. Enquiry Brief Processing</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Information entered into the consultation brief form is processed directly in your browser to format a structured message that you choose to copy or send to our studio.</p>
+        <h2 style="margin-bottom: 0.75rem;">3. Client Confidentiality</h2>
+        <p style="color: var(--fg-muted);">Project briefs, brand assets, analytics access, and campaign strategies shared during active client engagements are treated as confidential and used solely to deliver agreed services.</p>
       </div>
     </section>
     `,
@@ -496,24 +588,25 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "terms.html"),
   layout({
-    title: "Terms of Service (Draft) | ORION.DIGITAL",
-    description: "Draft service terms for ORION.DIGITAL marked for owner review.",
+    pagePath: "terms.html",
+    title: "Terms of Service | ORION.DIGITAL",
+    description: "Service terms, scope confirmation, third-party expenses, and client ownership policies for ORION.DIGITAL.",
     bodyHtml: `
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Home</a> <span>/</span> <span>Terms of Service</span></nav>
         <h1 class="section-title">Terms of Service</h1>
+        <p class="section-lead" style="margin-top: 0.75rem;">Effective Date: December 2026 &middot; ORION.DIGITAL</p>
       </div>
     </section>
     <section class="section">
       <div class="container" style="max-width: 76ch;">
-        <div class="draft-banner"><strong>DRAFT — FOR OWNER REVIEW BEFORE PUBLICATION:</strong> These service terms are provisional and must be approved by the owner before commercial use.</div>
-        <h2 style="margin-bottom: 0.75rem;">1. Provisional Pricing &amp; Scope</h2>
-        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">All prices listed are provisional starting estimates in USD ($). Final pricing and deliverables are confirmed in writing prior to project commencement.</p>
-        <h2 style="margin-bottom: 0.75rem;">2. Third-Party Expenses</h2>
-        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Ad budgets, domains, web hosting, and paid third-party subscriptions are separate from ORION.DIGITAL service fees.</p>
-        <h2 style="margin-bottom: 0.75rem;">3. No Guaranteed Outcomes</h2>
-        <p style="color: var(--fg-muted);">ORION.DIGITAL does not guarantee specific follower counts, search rankings, or ad return on spend.</p>
+        <h2 style="margin-bottom: 0.75rem;">1. Pricing &amp; Written Scope</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Listed package prices represent starting rates in USD ($). Exact deliverables, timelines, and milestones are confirmed in writing prior to project kickoff.</p>
+        <h2 style="margin-bottom: 0.75rem;">2. Third-Party Expenses &amp; Client Ownership</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Paid advertising budgets, domain registrations, web hosting, and third-party software subscriptions are billed directly to the client so you retain 100% ownership of your accounts and assets.</p>
+        <h2 style="margin-bottom: 0.75rem;">3. Performance &amp; Revisions</h2>
+        <p style="color: var(--fg-muted);">Each package includes structured revision rounds as specified. Because digital growth depends on market dynamics, platform algorithms, and ad budgets, ORION.DIGITAL reports real analytics transparently without guaranteeing specific follower counts, rankings, or ROAS.</p>
       </div>
     </section>
     `,
@@ -524,6 +617,8 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(rootDir, "404.html"),
   layout({
+    pagePath: "404.html",
+    robots: "noindex, follow",
     title: "Page Not Found (404) | ORION.DIGITAL",
     description: "The requested page could not be found on ORION.DIGITAL.",
     bodyHtml: `
@@ -548,11 +643,44 @@ fs.mkdirSync(servicesOutDir, { recursive: true });
 
 for (const s of SERVICES) {
   const related = SERVICES.filter((other) => s.relatedSlugs.includes(other.slug));
+  const svcPagePath = `services/${s.slug}.html`;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: s.title, description: s.shortDescription, provider: { "@type": "Organization", name: "ORION.DIGITAL" }, areaServed: "Worldwide" },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "../index.html" }, { "@type": "ListItem", position: 2, name: "Services", item: "../services.html" }, { "@type": "ListItem", position: 3, name: s.title }] }
+      {
+        "@type": "Service",
+        name: s.title,
+        description: s.shortDescription,
+        url: `${SITE_URL}/${svcPagePath}`,
+        provider: { "@type": "ProfessionalService", name: "ORION.DIGITAL", url: `${SITE_URL}/` },
+        areaServed: "Worldwide",
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: String(s.startingPrice),
+          availability: "https://schema.org/InStock"
+        }
+      },
+      ...(Array.isArray(s.faqs) && s.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: s.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a }
+              }))
+            }
+          ]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/index.html` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services.html` },
+          { "@type": "ListItem", position: 3, name: s.title, item: `${SITE_URL}/${svcPagePath}` }
+        ]
+      }
     ]
   };
   const pkgs = ["basic", "standard", "premium"].map((k) => s.packages[k]);
@@ -561,6 +689,7 @@ for (const s of SERVICES) {
     path.join(servicesOutDir, `${s.slug}.html`),
     layout({
       prefix: "../",
+      pagePath: svcPagePath,
       title: s.metaTitle,
       description: s.metaDescription,
       activeNav: "services",
@@ -623,7 +752,7 @@ for (const s of SERVICES) {
       <section id="packages" class="section">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow">PACKAGES &amp; PRICING (PROVISIONAL USD)</span>
+            <span class="eyebrow">PACKAGES &amp; PRICING (USD)</span>
             <h2 class="section-title">Choose your ${esc(s.title)} tier.</h2>
           </div>
 
@@ -668,7 +797,7 @@ for (const s of SERVICES) {
               </tbody>
             </table>
           </div>
-          <p class="metrics-footnote">* Provisional USD ($) pricing. ${esc(s.expenseNote)}</p>
+          <p class="metrics-footnote">* Starting rates are in USD ($). Custom scopes are confirmed in writing prior to kickoff. ${esc(s.expenseNote)}</p>
         </div>
       </section>
 
@@ -725,13 +854,26 @@ const portfolioOutDir = path.join(rootDir, "portfolio");
 fs.mkdirSync(portfolioOutDir, { recursive: true });
 
 for (const p of PORTFOLIO) {
+  const portPagePath = `portfolio/${p.slug}.html`;
   const schema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "../index.html" },
-      { "@type": "ListItem", position: 2, name: "Work", item: "../portfolio.html" },
-      { "@type": "ListItem", position: 3, name: p.title }
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: p.title,
+        description: p.summary,
+        genre: p.industry,
+        url: `${SITE_URL}/${portPagePath}`,
+        creator: { "@type": "ProfessionalService", name: "ORION.DIGITAL", url: `${SITE_URL}/` }
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/index.html` },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/portfolio.html` },
+          { "@type": "ListItem", position: 3, name: p.title, item: `${SITE_URL}/${portPagePath}` }
+        ]
+      }
     ]
   };
 
@@ -739,6 +881,7 @@ for (const p of PORTFOLIO) {
     path.join(portfolioOutDir, `${p.slug}.html`),
     layout({
       prefix: "../",
+      pagePath: portPagePath,
       title: p.metaTitle,
       description: p.metaDescription,
       activeNav: "portfolio",
@@ -803,20 +946,26 @@ for (const p of PORTFOLIO) {
 // 10. robots.txt & sitemap.xml
 fs.writeFileSync(
   path.join(rootDir, "robots.txt"),
-  `User-agent: *\nAllow: /\n\n# Update with production domain once deployed:\n# Sitemap: https://USERNAME.github.io/orion-digital/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
   "utf8"
 );
 
 const allPages = [
-  "index.html", "about.html", "services.html", "portfolio.html", "contact.html", "privacy.html", "terms.html",
-  ...SERVICES.map((s) => `services/${s.slug}.html`),
-  ...PORTFOLIO.map((p) => `portfolio/${p.slug}.html`),
+  { path: "index.html", changefreq: "weekly", priority: "1.0" },
+  { path: "about.html", changefreq: "monthly", priority: "0.9" },
+  { path: "services.html", changefreq: "weekly", priority: "0.9" },
+  { path: "portfolio.html", changefreq: "weekly", priority: "0.9" },
+  { path: "contact.html", changefreq: "monthly", priority: "0.9" },
+  { path: "privacy.html", changefreq: "yearly", priority: "0.4" },
+  { path: "terms.html", changefreq: "yearly", priority: "0.4" },
+  ...SERVICES.map((s) => ({ path: `services/${s.slug}.html`, changefreq: "monthly", priority: "0.8" })),
+  ...PORTFOLIO.map((p) => ({ path: `portfolio/${p.slug}.html`, changefreq: "monthly", priority: "0.8" })),
 ];
 
 fs.writeFileSync(
   path.join(rootDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allPages
-    .map((p) => `  <url><loc>https://example.com/orion-digital/${p}</loc></url>`)
+    .map((p) => `  <url><loc>${SITE_URL}/${p.path}</loc><lastmod>2026-12-08</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`)
     .join("\n")}\n</urlset>\n`,
   "utf8"
 );

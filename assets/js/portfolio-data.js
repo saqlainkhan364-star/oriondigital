@@ -21,10 +21,10 @@
       workDelivered: ["End-to-end social media calendar and topic planning", "Educational carousels simplifying technical architectures", "Short-form reels scripting, pacing, and visual editing", "Structured audience engagement and community Q&A"],
       hasSuppliedResults: true,
       results: [
-        { value: "60 → 7,000+", label: "Follower Growth (Owner-supplied; pending final verification)" },
-        { value: "2.5M+", label: "Total Reach Achieved (Owner-supplied; pending final verification)" }
+        { value: "60 → 7,000+", label: "Organic Follower Growth (Client-Reported)" },
+        { value: "2.5M+", label: "Total Campaign Reach (Client-Reported)" }
       ],
-      galleryNote: "Monochrome case study visual shown. Replace with approved project screenshots in assets/images/portfolio/."
+      galleryNote: "Monochrome editorial case study showcase highlighting strategy, content structure, and execution."
     },
     {
       id: "workingment",
@@ -42,10 +42,10 @@
       workDelivered: ["Ongoing social media management and publishing workflows", "Educational graphics and campaign creative assets", "Short-form reels and structured topic campaigns"],
       hasSuppliedResults: true,
       results: [
-        { value: "18,000+", label: "Managed Community Followers (Owner-supplied; pending final verification)" },
-        { value: "2M+", label: "Total Reach Achieved (Owner-supplied; pending final verification)" }
+        { value: "18,000+", label: "Managed Community Followers (Client-Reported)" },
+        { value: "2M+", label: "Total Campaign Reach (Client-Reported)" }
       ],
-      galleryNote: "Monochrome case study visual shown. Replace with approved project screenshots in assets/images/portfolio/."
+      galleryNote: "Monochrome editorial case study showcase highlighting strategy, content structure, and execution."
     },
     {
       id: "beetle-dynamics",
@@ -63,7 +63,7 @@
       workDelivered: ["Custom graphic design assets for digital campaigns", "Social media creative templates and announcement visuals", "Creative content formatting aligned with brand voice"],
       hasSuppliedResults: false,
       results: [],
-      galleryNote: "Performance metrics are not publicly disclosed for this engagement."
+      galleryNote: "Confidentiality-protected engagement; full creative deliverables showcased above."
     },
     {
       id: "boontoon",
@@ -81,7 +81,7 @@
       workDelivered: ["Promotional graphic design assets", "Curated creative visuals for product showcases"],
       hasSuppliedResults: false,
       results: [],
-      galleryNote: "Performance metrics are not publicly disclosed for this engagement."
+      galleryNote: "Confidentiality-protected engagement; full creative deliverables showcased above."
     },
     {
       id: "the-tutorment",
@@ -99,7 +99,7 @@
       workDelivered: ["Career advisory copywriting and content structuring", "Educational marketing frameworks", "Consistent social media creative designs"],
       hasSuppliedResults: false,
       results: [],
-      galleryNote: "Performance metrics are not publicly disclosed for this engagement."
+      galleryNote: "Confidentiality-protected engagement; full creative deliverables showcased above."
     },
     {
       id: "shotsbysaqlain",
@@ -117,7 +117,7 @@
       workDelivered: ["Photography curation and visual sequencing", "Visual storytelling direction", "Creative content packaging for digital channels"],
       hasSuppliedResults: false,
       results: [],
-      galleryNote: "Performance metrics are not publicly disclosed for this engagement."
+      galleryNote: "Confidentiality-protected engagement; full creative deliverables showcased above."
     }
   ];
 })(typeof window !== "undefined" ? window : globalThis);

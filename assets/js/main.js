@@ -47,12 +47,10 @@
     containers.forEach(function (container) {
       container.textContent = "";
       if (entries.length === 0) {
-        var note = document.createElement("span");
-        note.style.color = "var(--fg-muted)";
-        note.textContent = "Social links configurable in assets/js/config.js";
-        container.appendChild(note);
+        container.hidden = true;
         return;
       }
+      container.hidden = false;
       entries.forEach(function (item) {
         var a = document.createElement("a");
         a.href = social[item.key].trim();
@@ -208,7 +206,7 @@
     var note = document.createElement("p");
     note.className = "config-notice";
     note.style.marginTop = "1.25rem";
-    note.textContent = "Provisional USD pricing. " + (service.expenseNote || "");
+    note.textContent = "Starting rates in USD ($). " + (service.expenseNote || "Final scope is confirmed in writing before kickoff.");
 
     body.appendChild(grid);
     body.appendChild(note);
@@ -284,9 +282,6 @@
     var contactCfg = cfg.contact || {};
     var hasEmail = typeof contactCfg.businessEmail === "string" && contactCfg.businessEmail.trim().length > 0;
     var hasWa = typeof contactCfg.whatsappNumber === "string" && contactCfg.whatsappNumber.replace(/\D/g, "").length > 0;
-
-    var configBanner = document.getElementById("contact-config-banner");
-    if (configBanner && !hasEmail && !hasWa) configBanner.hidden = false;
 
     function setError(fieldId, message) {
       var input = document.getElementById(fieldId);
@@ -366,6 +361,7 @@
 
       if (emailBtn) {
         if (hasEmail) {
+          emailBtn.hidden = false;
           emailBtn.href =
             "mailto:" +
             encodeURIComponent(contactCfg.businessEmail.trim()) +
@@ -375,29 +371,28 @@
             encodeURIComponent(formattedMessage);
           emailBtn.removeAttribute("aria-disabled");
         } else {
-          emailBtn.href = "#";
-          emailBtn.setAttribute("aria-disabled", "true");
+          emailBtn.hidden = true;
         }
       }
 
       if (waBtn) {
         if (hasWa) {
           var digits = contactCfg.whatsappNumber.replace(/\D/g, "");
+          waBtn.hidden = false;
           waBtn.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(formattedMessage);
           waBtn.target = "_blank";
           waBtn.rel = "noopener noreferrer";
           waBtn.removeAttribute("aria-disabled");
         } else {
-          waBtn.href = "#";
-          waBtn.setAttribute("aria-disabled", "true");
+          waBtn.hidden = true;
         }
       }
 
       if (dispatchNote) {
         dispatchNote.textContent =
           hasEmail || hasWa
-            ? "Enquiry formatted below. Choose Email or WhatsApp to open your client and send, or copy the message."
-            : "Enquiry formatted below. Direct Email/WhatsApp links are disabled until configured in assets/js/config.js. You may copy the formatted enquiry text below.";
+            ? "Your project brief is ready below. Choose Email or WhatsApp to send directly, or copy it in one click."
+            : "Your project brief is ready below. Copy it in one click to share with our studio team.";
       }
 
       if (copyBtn) {
