@@ -19,7 +19,7 @@
       whatsappNumber: "",
     },
     social: {
-      instagram: "",
+      instagram: "https://www.instagram.com/oriondigital.co/",
       fiverr: "",
       linkedin: "",
       github: "",

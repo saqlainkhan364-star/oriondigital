@@ -38,7 +38,7 @@
     var entries = [
       { key: "fiverr", label: "Fiverr" },
       { key: "linkedin", label: "LinkedIn" },
-      { key: "instagram", label: "Instagram" },
+      { key: "instagram", label: "Instagram (@oriondigital.co)" },
       { key: "github", label: "GitHub" },
     ].filter(function (item) {
       return typeof social[item.key] === "string" && social[item.key].trim().length > 0;

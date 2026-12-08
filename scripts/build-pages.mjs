@@ -230,6 +230,7 @@ fs.writeFileSync(
             "name": "ORION.DIGITAL",
             "url": `${SITE_URL}/`,
             "logo": OG_IMAGE,
+            "sameAs": ["https://www.instagram.com/oriondigital.co/"],
             "areaServed": "Worldwide",
             "description": "Independent creative and digital marketing studio with over 5 years of experience in social media management, SEO, paid advertising, branding, and web development."
           }
