@@ -61,6 +61,7 @@ function layout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${esc(robots)}">
+  <meta name="google-site-verification" content="SXlWFpTgsWYyiMwQF1o4yowxIzICVfzBjNR3PacFa1w">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="apple-touch-icon" href="${prefix}assets/images/logo/orion-logo.jpg">
