@@ -1346,7 +1346,14 @@ textarea.form-control {
 .footer-inline-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .footer-inline-links a:hover {

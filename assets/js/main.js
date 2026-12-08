@@ -38,7 +38,7 @@
     var entries = [
       { key: "fiverr", label: "Fiverr" },
       { key: "linkedin", label: "LinkedIn" },
-      { key: "instagram", label: "Instagram (@oriondigital.co)" },
+      { key: "instagram", label: "@oriondigital.co", icon: "instagram", ariaLabel: "ORION.DIGITAL on Instagram (@oriondigital.co)" },
       { key: "github", label: "GitHub" },
     ].filter(function (item) {
       return typeof social[item.key] === "string" && social[item.key].trim().length > 0;
@@ -56,7 +56,42 @@
         a.href = social[item.key].trim();
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = item.label;
+        a.className = "footer-social-link";
+        if (item.ariaLabel) a.setAttribute("aria-label", item.ariaLabel);
+        if (item.icon === "instagram") {
+          var svgNS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("width", "16");
+          svg.setAttribute("height", "16");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "1.75");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          var rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", "2");
+          rect.setAttribute("y", "2");
+          rect.setAttribute("width", "20");
+          rect.setAttribute("height", "20");
+          rect.setAttribute("rx", "5");
+          rect.setAttribute("ry", "5");
+          var path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z");
+          var line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", "17.5");
+          line.setAttribute("y1", "6.5");
+          line.setAttribute("x2", "17.51");
+          line.setAttribute("y2", "6.5");
+          svg.appendChild(rect);
+          svg.appendChild(path);
+          svg.appendChild(line);
+          a.appendChild(svg);
+        }
+        var span = document.createElement("span");
+        span.textContent = item.label;
+        a.appendChild(span);
         container.appendChild(a);
       });
     });
