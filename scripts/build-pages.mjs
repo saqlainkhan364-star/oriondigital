@@ -61,17 +61,22 @@ function layout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${esc(robots)}">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="${esc(canonicalUrl)}">
+  <link rel="apple-touch-icon" href="${prefix}assets/images/logo/orion-logo.jpg">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="ORION.DIGITAL">
   <meta property="og:url" content="${esc(canonicalUrl)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${OG_IMAGE}">
+  <meta property="og:image:alt" content="ORION.DIGITAL Original OD Monogram Logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${OG_IMAGE}">
+  <meta name="twitter:image:alt" content="ORION.DIGITAL Original OD Monogram Logo">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,7 +206,7 @@ fs.writeFileSync(
   path.join(rootDir, "about.html"),
   layout({
     pagePath: "about.html",
-    title: "About Us | ORION.DIGITAL — Independent Creative & Digital Studio",
+    title: "About ORION.DIGITAL — Creative & Digital Studio",
     description: "Learn about ORION.DIGITAL, an independent creative and digital marketing studio with 5+ years of experience serving international clients.",
     activeNav: "about",
     schemaJson: {
@@ -430,7 +435,7 @@ fs.writeFileSync(
   layout({
     pagePath: "contact.html",
     title: "Contact & Free Consultation | ORION.DIGITAL",
-    description: "Book a free strategy consultation or submit a service enquiry to ORION.DIGITAL.",
+    description: "Book a free consultation with ORION.DIGITAL. Share your goals for social media, SEO, paid ads, branding, or web design and get a tailored roadmap.",
     activeNav: "contact",
     schemaJson: {
       "@context": "https://schema.org",
@@ -573,7 +578,7 @@ fs.writeFileSync(
     <section class="section">
       <div class="container" style="max-width: 76ch;">
         <h2 style="margin-bottom: 0.75rem;">1. Privacy-First Architecture</h2>
-        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">ORION.DIGITAL operates a privacy-first static website. We do not collect payment card details on this site, do not sell visitor data, and do not deploy invasive third-party behavioural trackers.</p>
+        <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">ORION.DIGITAL operates a privacy-first website. We do not collect payment card details on this site, do not sell visitor data, and do not deploy invasive third-party behavioural trackers.</p>
         <h2 style="margin-bottom: 0.75rem;">2. Enquiry Brief Processing</h2>
         <p style="margin-bottom: 1.5rem; color: var(--fg-muted);">Information entered into the consultation brief form is processed directly in your browser to format a structured message that you choose to copy or send to our studio.</p>
         <h2 style="margin-bottom: 0.75rem;">3. Client Confidentiality</h2>
@@ -620,7 +625,7 @@ fs.writeFileSync(
     pagePath: "404.html",
     robots: "noindex, follow",
     title: "Page Not Found (404) | ORION.DIGITAL",
-    description: "The requested page could not be found on ORION.DIGITAL.",
+    description: "The page you requested could not be found on ORION.DIGITAL. Return to the homepage or explore our digital marketing and creative services.",
     bodyHtml: `
     <section class="section" style="min-height: 60vh; display: flex; align-items: center;">
       <div class="container">
