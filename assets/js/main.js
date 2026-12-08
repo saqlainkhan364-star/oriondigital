@@ -1,0 +1,439 @@
+/**
+ * ORION.DIGITAL — Core Application Logic
+ * Logo hydration, social links, testimonials auto-hide, mobile drawer,
+ * interactive editorial/FAQ accordions, package modal, and static enquiry builder.
+ */
+(function () {
+  "use strict";
+
+  var cfg = window.ORION_CONFIG || {};
+  var rootPrefix = document.body.getAttribute("data-root-prefix") || "./";
+
+  function resolvePath(rel) {
+    if (!rel) return "";
+    if (/^https?:\/\//i.test(rel)) return rel;
+    return rootPrefix + rel.replace(/^\.?\//, "");
+  }
+
+  function initBrandLogo() {
+    if (!cfg.logoPath) return;
+    document.querySelectorAll("[data-brand-logo]").forEach(function (el) {
+      var img = document.createElement("img");
+      img.className = "brand-logo-img";
+      img.src = resolvePath(cfg.logoPath);
+      img.alt = cfg.logoAlt || "ORION.DIGITAL";
+      img.width = 38;
+      img.height = 38;
+      var label = document.createElement("span");
+      label.textContent = cfg.brandName || "ORION.DIGITAL";
+      el.textContent = "";
+      el.appendChild(img);
+      el.appendChild(label);
+    });
+  }
+
+  function initSocialLinks() {
+    var containers = document.querySelectorAll("[data-social-links]");
+    var social = cfg.social || {};
+    var entries = [
+      { key: "fiverr", label: "Fiverr" },
+      { key: "linkedin", label: "LinkedIn" },
+      { key: "instagram", label: "Instagram" },
+      { key: "github", label: "GitHub" },
+    ].filter(function (item) {
+      return typeof social[item.key] === "string" && social[item.key].trim().length > 0;
+    });
+
+    containers.forEach(function (container) {
+      container.textContent = "";
+      if (entries.length === 0) {
+        var note = document.createElement("span");
+        note.style.color = "var(--fg-muted)";
+        note.textContent = "Social links configurable in assets/js/config.js";
+        container.appendChild(note);
+        return;
+      }
+      entries.forEach(function (item) {
+        var a = document.createElement("a");
+        a.href = social[item.key].trim();
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.label;
+        container.appendChild(a);
+      });
+    });
+  }
+
+  function initTestimonials() {
+    var section = document.getElementById("testimonials-section");
+    if (!section) return;
+    var items = Array.isArray(cfg.testimonials) ? cfg.testimonials : [];
+    var valid = items.filter(function (t) {
+      return t && t.quote && t.author;
+    });
+
+    if (valid.length === 0) {
+      section.hidden = true;
+      section.style.display = "none";
+      return;
+    }
+
+    var grid = document.getElementById("testimonials-grid");
+    if (!grid) return;
+    grid.textContent = "";
+
+    valid.forEach(function (t) {
+      var card = document.createElement("article");
+      card.className = "pillar-card";
+      var bq = document.createElement("blockquote");
+      bq.style.margin = "0 0 1rem 0";
+      bq.textContent = "\u201C" + t.quote + "\u201D";
+      var cite = document.createElement("p");
+      cite.className = "eyebrow";
+      cite.textContent =
+        t.author + (t.role ? " · " + t.role : "") + (t.company ? " · " + t.company : "");
+      card.appendChild(bq);
+      card.appendChild(cite);
+      grid.appendChild(card);
+    });
+  }
+
+  function initMobileMenu() {
+    var toggle = document.getElementById("nav-toggle");
+    var drawer = document.getElementById("mobile-drawer");
+    if (!toggle || !drawer) return;
+
+    function setDrawer(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      drawer.hidden = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) {
+        var first = drawer.querySelector("a, button");
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setDrawer(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setDrawer(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !drawer.hidden) setDrawer(false);
+    });
+  }
+
+  function initAccordions() {
+    document.querySelectorAll(".faq-trigger, .editorial-service-trigger").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        var panelId = btn.getAttribute("aria-controls");
+        var panel = panelId ? document.getElementById(panelId) : null;
+        btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+        if (panel) panel.hidden = expanded;
+      });
+    });
+  }
+
+  var lastModalOpener = null;
+  function openPackageModal(serviceSlug, opener) {
+    var modal = document.getElementById("package-modal");
+    var body = document.getElementById("package-modal-body");
+    var titleEl = document.getElementById("package-modal-title");
+    if (!modal || !body || !titleEl || !window.ORION_SERVICES) return;
+
+    var service = window.ORION_SERVICES.find(function (s) {
+      return s.slug === serviceSlug;
+    });
+    if (!service) return;
+
+    lastModalOpener = opener || document.activeElement;
+    titleEl.textContent = service.title + " — Packages";
+    body.textContent = "";
+
+    var grid = document.createElement("div");
+    grid.className = "packages-grid";
+
+    ["basic", "standard", "premium"].forEach(function (tierKey) {
+      var pkg = service.packages[tierKey];
+      var card = document.createElement("div");
+      card.className = "package-card" + (tierKey === "standard" ? " package-card--featured" : "");
+
+      var tier = document.createElement("div");
+      tier.className = "package-card__tier";
+      tier.textContent = pkg.tier + " — " + pkg.name;
+
+      var price = document.createElement("div");
+      price.className = "package-card__price";
+      price.textContent = "$" + pkg.price;
+
+      var meta = document.createElement("div");
+      meta.className = "package-card__meta";
+      meta.textContent = pkg.deliveryTime + " · " + pkg.revisions + " · " + pkg.deliverables;
+
+      var list = document.createElement("ul");
+      list.className = "package-card__list";
+      pkg.features.forEach(function (feat) {
+        var li = document.createElement("li");
+        li.textContent = "— " + feat;
+        list.appendChild(li);
+      });
+
+      var cta = document.createElement("a");
+      cta.className = "btn " + (tierKey === "standard" ? "btn--primary-light" : "btn--outline-light");
+      cta.href =
+        resolvePath("contact.html") +
+        "?service=" +
+        encodeURIComponent(service.title) +
+        "&package=" +
+        encodeURIComponent(pkg.tier + " ($" + pkg.price + ")");
+      cta.textContent = "Order / Select " + pkg.tier;
+
+      card.appendChild(tier);
+      card.appendChild(price);
+      card.appendChild(meta);
+      card.appendChild(list);
+      card.appendChild(cta);
+      grid.appendChild(card);
+    });
+
+    var note = document.createElement("p");
+    note.className = "config-notice";
+    note.style.marginTop = "1.25rem";
+    note.textContent = "Provisional USD pricing. " + (service.expenseNote || "");
+
+    body.appendChild(grid);
+    body.appendChild(note);
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = document.getElementById("package-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closePackageModal() {
+    var modal = document.getElementById("package-modal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastModalOpener && typeof lastModalOpener.focus === "function") {
+      lastModalOpener.focus();
+    }
+  }
+
+  function initPackageModal() {
+    var modal = document.getElementById("package-modal");
+    if (!modal) return;
+    var closeBtn = document.getElementById("package-modal-close");
+    if (closeBtn) closeBtn.addEventListener("click", closePackageModal);
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closePackageModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closePackageModal();
+    });
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest("[data-open-packages]");
+      if (trigger) {
+        e.preventDefault();
+        openPackageModal(trigger.getAttribute("data-open-packages"), trigger);
+      }
+    });
+  }
+
+  function initContactForm() {
+    var form = document.getElementById("enquiry-form");
+    if (!form) return;
+
+    var serviceSelect = document.getElementById("enquiry-service");
+    if (serviceSelect && window.ORION_SERVICES) {
+      window.ORION_SERVICES.forEach(function (s) {
+        var opt = document.createElement("option");
+        opt.value = s.title;
+        opt.textContent = s.title + " (From $" + s.startingPrice + ")";
+        serviceSelect.appendChild(opt);
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var preService = params.get("service");
+    var prePackage = params.get("package");
+    if (preService && serviceSelect) {
+      Array.from(serviceSelect.options).forEach(function (opt) {
+        if (opt.value.toLowerCase() === preService.toLowerCase()) serviceSelect.value = opt.value;
+      });
+    }
+    var packageSelect = document.getElementById("enquiry-package");
+    if (prePackage && packageSelect) {
+      Array.from(packageSelect.options).forEach(function (opt) {
+        if (prePackage.toUpperCase().indexOf(opt.value.toUpperCase()) !== -1) packageSelect.value = opt.value;
+      });
+    }
+
+    var contactCfg = cfg.contact || {};
+    var hasEmail = typeof contactCfg.businessEmail === "string" && contactCfg.businessEmail.trim().length > 0;
+    var hasWa = typeof contactCfg.whatsappNumber === "string" && contactCfg.whatsappNumber.replace(/\D/g, "").length > 0;
+
+    var configBanner = document.getElementById("contact-config-banner");
+    if (configBanner && !hasEmail && !hasWa) configBanner.hidden = false;
+
+    function setError(fieldId, message) {
+      var input = document.getElementById(fieldId);
+      var err = document.getElementById(fieldId + "-error");
+      if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
+      if (err) err.textContent = message || "";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("enquiry-name").value.trim();
+      var email = document.getElementById("enquiry-email").value.trim();
+      var business = document.getElementById("enquiry-business").value.trim();
+      var country = document.getElementById("enquiry-country").value.trim();
+      var service = document.getElementById("enquiry-service").value.trim();
+      var pkg = document.getElementById("enquiry-package").value.trim();
+      var budget = document.getElementById("enquiry-budget").value.trim();
+      var desc = document.getElementById("enquiry-description").value.trim();
+
+      var hasErrors = false;
+      setError("enquiry-name", "");
+      setError("enquiry-email", "");
+      setError("enquiry-country", "");
+      setError("enquiry-service", "");
+      setError("enquiry-description", "");
+
+      if (name.length < 2) {
+        setError("enquiry-name", "Please enter your full name (at least 2 characters).");
+        hasErrors = true;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError("enquiry-email", "Please enter a valid email address.");
+        hasErrors = true;
+      }
+      if (country.length < 2) {
+        setError("enquiry-country", "Please specify your country or region.");
+        hasErrors = true;
+      }
+      if (!service) {
+        setError("enquiry-service", "Please select the service you need.");
+        hasErrors = true;
+      }
+      if (desc.length < 15) {
+        setError("enquiry-description", "Please share a brief project description (at least 15 characters).");
+        hasErrors = true;
+      }
+
+      if (hasErrors) {
+        var firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var formattedMessage = [
+        "ORION.DIGITAL — New Strategy & Service Enquiry",
+        "----------------------------------------",
+        "Name: " + name,
+        "Email: " + email,
+        "Business Name: " + (business || "Not provided"),
+        "Country: " + country,
+        "Required Service: " + service,
+        "Selected Package: " + (pkg || "Undecided"),
+        "Estimated Budget (USD): " + (budget || "To be discussed"),
+        "",
+        "Project Description:",
+        desc,
+      ].join("\n");
+
+      var outputBox = document.getElementById("enquiry-output");
+      var preview = document.getElementById("enquiry-preview");
+      var emailBtn = document.getElementById("dispatch-email");
+      var waBtn = document.getElementById("dispatch-whatsapp");
+      var copyBtn = document.getElementById("copy-enquiry");
+      var dispatchNote = document.getElementById("dispatch-status-note");
+
+      if (preview) preview.textContent = formattedMessage;
+
+      if (emailBtn) {
+        if (hasEmail) {
+          emailBtn.href =
+            "mailto:" +
+            encodeURIComponent(contactCfg.businessEmail.trim()) +
+            "?subject=" +
+            encodeURIComponent("ORION.DIGITAL Enquiry: " + service + " (" + name + ")") +
+            "&body=" +
+            encodeURIComponent(formattedMessage);
+          emailBtn.removeAttribute("aria-disabled");
+        } else {
+          emailBtn.href = "#";
+          emailBtn.setAttribute("aria-disabled", "true");
+        }
+      }
+
+      if (waBtn) {
+        if (hasWa) {
+          var digits = contactCfg.whatsappNumber.replace(/\D/g, "");
+          waBtn.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(formattedMessage);
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener noreferrer";
+          waBtn.removeAttribute("aria-disabled");
+        } else {
+          waBtn.href = "#";
+          waBtn.setAttribute("aria-disabled", "true");
+        }
+      }
+
+      if (dispatchNote) {
+        dispatchNote.textContent =
+          hasEmail || hasWa
+            ? "Enquiry formatted below. Choose Email or WhatsApp to open your client and send, or copy the message."
+            : "Enquiry formatted below. Direct Email/WhatsApp links are disabled until configured in assets/js/config.js. You may copy the formatted enquiry text below.";
+      }
+
+      if (copyBtn) {
+        copyBtn.onclick = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(formattedMessage).then(function () {
+              copyBtn.textContent = "Copied to Clipboard";
+              setTimeout(function () {
+                copyBtn.textContent = "Copy Formatted Enquiry";
+              }, 2200);
+            });
+          }
+        };
+      }
+
+      if (outputBox) {
+        outputBox.hidden = false;
+        outputBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  }
+
+  function initYear() {
+    document.querySelectorAll("[data-current-year]").forEach(function (el) {
+      el.textContent = String(new Date().getFullYear());
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initBrandLogo();
+    initSocialLinks();
+    initTestimonials();
+    initMobileMenu();
+    initAccordions();
+    initPackageModal();
+    initContactForm();
+    initYear();
+  });
+})();

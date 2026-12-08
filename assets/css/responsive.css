@@ -1,0 +1,88 @@
+/* ==========================================================================
+   ORION.DIGITAL — Responsive Breakpoints
+   Tested at: 320, 375, 390, 430, 768, 1024, 1440, 1920px
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-actions .btn--desktop-only {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .editorial-split,
+  .contact-layout,
+  .editorial-service-panel,
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-service-panel {
+    padding-left: 0;
+  }
+
+  .step-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .services-grid,
+  .portfolio-grid,
+  .pillar-grid,
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-service-trigger {
+    grid-template-columns: 40px 1fr auto;
+  }
+
+  .editorial-service-price {
+    display: none;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero__cta-row .btn {
+    width: 100%;
+  }
+
+  .service-card__actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-pill {
+    font-size: 0.7rem;
+    padding: 0.42rem 0.8rem;
+  }
+
+  .btn {
+    white-space: normal;
+  }
+}

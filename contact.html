@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Free Consultation | ORION.DIGITAL</title>
+  <meta name="description" content="Book a free strategy consultation or submit a service enquiry to ORION.DIGITAL.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact &amp; Free Consultation | ORION.DIGITAL">
+  <meta property="og:description" content="Book a free strategy consultation or submit a service enquiry to ORION.DIGITAL.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Contact &amp; Free Consultation | ORION.DIGITAL">
+  <meta name="twitter:description" content="Book a free strategy consultation or submit a service enquiry to ORION.DIGITAL.">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+  
+</head>
+<body data-root-prefix="./">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div id="orion-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__ring">
+      <span class="custom-cursor__label"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="./index.html" data-brand-logo aria-label="ORION.DIGITAL Home">
+        <span class="brand-mark__badge" aria-hidden="true">OD</span>
+        <span>ORION.DIGITAL</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="./index.html">HOME</a>
+        <a class="nav-link" href="./portfolio.html">WORK</a>
+        <a class="nav-link" href="./services.html">SERVICES</a>
+        <a class="nav-link" href="./about.html">ABOUT</a>
+        <a class="nav-link" href="./contact.html" aria-current="page">CONTACT</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--sm btn--primary-light btn-magnetic btn--desktop-only" href="./contact.html">BOOK A FREE CONSULTATION</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <nav aria-label="Mobile Navigation">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="./index.html">HOME</a></li>
+        <li><a class="mobile-drawer__link" href="./portfolio.html">WORK</a></li>
+        <li><a class="mobile-drawer__link" href="./services.html">SERVICES</a></li>
+        <li><a class="mobile-drawer__link" href="./about.html">ABOUT</a></li>
+        <li><a class="mobile-drawer__link" href="./contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+    <div>
+      <a class="btn btn--primary-light" style="width: 100%;" href="./contact.html">BOOK A FREE CONSULTATION</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a> <span aria-hidden="true">/</span> <span>Contact</span>
+        </nav>
+        <span class="eyebrow">ENQUIRIES &amp; CONSULTATIONS</span>
+        <h1 class="section-title" style="margin-top: 0.75rem;">BOOK A FREE CONSULTATION.</h1>
+        <p class="section-lead" style="margin-top: 1rem;">
+          Complete the brief below to generate a structured enquiry message for Email or WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <span class="eyebrow">DIRECT ENQUIRY WORKFLOW</span>
+          <h2 class="section-title" style="margin-top: 0.75rem; margin-bottom: 1.25rem;">DM &ldquo;GROW&rdquo; or send a project brief.</h2>
+          <p class="section-lead" style="margin-bottom: 1.5rem;">
+            Available for projects worldwide across North America, Europe, MENA, and APAC.
+          </p>
+          <div id="contact-config-banner" class="config-notice" hidden>
+            <strong>Configuration Notice:</strong> Direct Email and WhatsApp numbers are not yet configured in <code>assets/js/config.js</code>. Once configured, the Email and WhatsApp buttons below will activate automatically.
+          </div>
+          <div class="pillar-card" style="margin-top: 1.5rem;">
+            <h3>Third-Party Expenses</h3>
+            <p style="color: var(--fg-muted);">Paid advertising budgets, domain registration, web hosting, and paid third-party software subscriptions are billed separately from studio service fees.</p>
+          </div>
+        </div>
+
+        <form id="enquiry-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="enquiry-name">Full Name *</label>
+            <input id="enquiry-name" class="form-control" type="text" name="name" required autocomplete="name" aria-describedby="enquiry-name-error">
+            <span id="enquiry-name-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="enquiry-email">Email Address *</label>
+            <input id="enquiry-email" class="form-control" type="email" name="email" required autocomplete="email" aria-describedby="enquiry-email-error">
+            <span id="enquiry-email-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="enquiry-business">Business Name</label>
+            <input id="enquiry-business" class="form-control" type="text" name="business" autocomplete="organization">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="enquiry-country">Country / Region *</label>
+            <input id="enquiry-country" class="form-control" type="text" name="country" placeholder="e.g., United States, UK, UAE, India" required aria-describedby="enquiry-country-error">
+            <span id="enquiry-country-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="enquiry-service">Required Service *</label>
+            <select id="enquiry-service" class="form-control" name="service" required aria-describedby="enquiry-service-error">
+              <option value="">Select a service...</option>
+            </select>
+            <span id="enquiry-service-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="enquiry-package">Selected Package</label>
+            <select id="enquiry-package" class="form-control" name="package">
+              <option value="Undecided">Undecided / Recommend for me</option>
+              <option value="BASIC">BASIC &mdash; Essential Solution</option>
+              <option value="STANDARD">STANDARD &mdash; Growth Solution</option>
+              <option value="PREMIUM">PREMIUM &mdash; Complete Solution</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="enquiry-budget">Estimated Budget (USD)</label>
+            <select id="enquiry-budget" class="form-control" name="budget">
+              <option value="Under $50">Under $50</option>
+              <option value="$50 - $150">$50 &ndash; $150</option>
+              <option value="$150 - $500">$150 &ndash; $500</option>
+              <option value="$500+">$500+</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="enquiry-description">Project Description *</label>
+            <textarea id="enquiry-description" class="form-control" name="description" required placeholder="Tell us about your brand, goals, timeline, and links..." aria-describedby="enquiry-description-error"></textarea>
+            <span id="enquiry-description-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-field form-field--full">
+            <button class="btn btn--primary-light btn-magnetic" type="submit">Generate Formatted Enquiry</button>
+          </div>
+
+          <div id="enquiry-output" class="enquiry-output" hidden>
+            <p id="dispatch-status-note" class="config-notice"></p>
+            <pre id="enquiry-preview" class="enquiry-preview"></pre>
+            <div class="enquiry-dispatch-actions">
+              <a id="dispatch-email" class="btn btn--sm btn--primary-light" href="#">Send via Email</a>
+              <a id="dispatch-whatsapp" class="btn btn--sm btn--outline-light" href="#">Send via WhatsApp</a>
+              <button id="copy-enquiry" class="btn btn--sm btn--outline-light" type="button">Copy Formatted Enquiry</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+    
+  </main>
+
+  <div id="package-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="package-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Service Packages</span>
+          <h2 id="package-modal-title" style="margin-top: 0.35rem;">Packages</h2>
+        </div>
+        <button id="package-modal-close" class="modal-close" type="button" aria-label="Close packages dialog">&times;</button>
+      </div>
+      <div id="package-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-hero">
+        <span class="eyebrow">NEXT STEP</span>
+        <h2 class="footer-hero__title" style="margin-top: 0.75rem;">YOU&rsquo;VE SEEN OUR WORK.<br>NOW LET&rsquo;S BUILD YOURS.</h2>
+        <a class="btn btn--primary-light btn-magnetic" href="./contact.html">LET&rsquo;S MAKE SOMETHING GREAT.</a>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-inline-links">
+          <a href="./index.html">Home</a>
+          <a href="./portfolio.html">Work</a>
+          <a href="./services.html">Services</a>
+          <a href="./about.html">About</a>
+          <a href="./contact.html">Contact</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </div>
+        <div class="footer-inline-links" data-social-links></div>
+      </div>
+
+      <p style="font-size: 0.8125rem; color: var(--fg-muted); margin-bottom: 1.5rem;">
+        ORION.DIGITAL &mdash; Independent Creative &amp; Digital Studio. Available for projects worldwide. &copy; <span data-current-year>2026</span>
+      </p>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">ORION.DIGITAL</div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/services-data.js"></script>
+  
+  <script defer src="./assets/js/main.js"></script>
+  <script defer src="./assets/js/animations.js"></script>
+</body>
+</html>

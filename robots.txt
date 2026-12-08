@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update with production domain once deployed:
+# Sitemap: https://USERNAME.github.io/orion-digital/sitemap.xml

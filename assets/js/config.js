@@ -1,0 +1,45 @@
+/**
+ * ORION.DIGITAL — Centralized Site Configuration
+ * Edit values before deploying. Leave unconfigured social/contact fields as "".
+ */
+(function (global) {
+  "use strict";
+
+  global.ORION_CONFIG = {
+    brandName: "ORION.DIGITAL",
+    tagline: "Digital Solutions. Real Growth.",
+    currency: "USD",
+    currencySymbol: "$",
+    websiteUrl: "",
+    logoPath: "assets/images/logo/orion-logo.jpg",
+    logoAlt: "ORION.DIGITAL Original OD Monogram Logo",
+    contact: {
+      businessEmail: "",
+      whatsappNumber: "",
+    },
+    social: {
+      instagram: "",
+      fiverr: "",
+      linkedin: "",
+      github: "",
+    },
+    fiverrGigs: {
+      "social-media-management": "",
+      "social-media-optimization": "",
+      "graphic-design": "",
+      "reels-short-video-editing": "",
+      "youtube-thumbnail-design": "",
+      "seo-optimization": "",
+      "content-writing": "",
+      "google-business-profile-optimization": "",
+      "google-ads-management": "",
+      "meta-ads-management": "",
+      "website-design-development": "",
+      "logo-brand-identity": "",
+      "social-media-marketing-strategy": "",
+      "poster-banner-design": "",
+      "content-marketing": "",
+    },
+    testimonials: [],
+  };
+})(typeof window !== "undefined" ? window : globalThis);
